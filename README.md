@@ -5,7 +5,7 @@ A self-hosted detection engineering homelab built to simulate real-world threat 
 ## Stack
 
 | Component | Tool | Purpose |
-|-----------|------|---------|
+|---|---|---|
 | Sensor OS | WSL2 Ubuntu 22.04 on Windows 11 | Host environment |
 | IDS | Suricata (Docker) | Network threat detection via EVE JSON |
 | NSM | Zeek (Docker) | Network metadata (conn, dns, http, ssl logs) |
@@ -17,20 +17,20 @@ A self-hosted detection engineering homelab built to simulate real-world threat 
 
 ```text
 Suricata + Zeek (Docker, network_mode: host)
-                ↓
-     EVE JSON + conn/dns/http/ssl logs
+               ↓
+    EVE JSON + conn/dns/http/ssl logs
 
 Elastic Agent (Docker)
-                ↓
-    Fleet-managed log shipping
+               ↓
+   Fleet-managed log shipping
 
 Elasticsearch + Kibana (Docker, self-hosted)
-                ↓
-      KQL detection rules + alerting
+               ↓
+     KQL detection rules + alerting
 
 Windows 11 VM (VirtualBox)
-                ↓
- Sysmon + Elastic Defend endpoint telemetry
+               ↓
+Sysmon + Elastic Defend endpoint telemetry
 ```
 
 ## ATT&CK Coverage
@@ -40,23 +40,22 @@ Windows 11 VM (VirtualBox)
 ## Detections
 
 | # | Detection | ATT&CK ID | Tool | Write-up |
-|---|-----------|-----------|------|----------|
-| 001 | PurpleFox C2 Beacon — Hex `.moe` URI | T1071.001 | Suricata | [Link](detections/001-purplefox-c2/README.md) |
-| 002 | Qakbot C2 Check-in — Numeric `.dat` URI | T1071.001 | Suricata | [Link](detections/002-qakbot-c2/README.md) |
-| 003 | Emotet C2 POST — Multipart Form Data | T1071.001 | Suricata | [Link](detections/003-emotet-c2/README.md) |
-| 004 | IcedID C2 — Suspicious TLD SSL/SNI | T1071.001, T1573.002 | Zeek + KQL | [Link](detections/004-icedid-c2/README.md) |
-| 005 | Cobalt Strike HTTP Beacon — Short URI Burst | T1071.001, T1001 | Suricata | [Link](detections/005-cobalt-strike-beacon/README.md) |
-| 006 | PowerShell CreateRemoteThread — Process Injection | T1055 | Sysmon + KQL | [Link](detections/006-powershell-process-injection/README.md) |
-| 007 | System Information Discovery — `systeminfo.exe` | T1082 | Elastic Defend + KQL | [Link](detections/007-system-information-discovery/README.md) |
-| 008 | Registry Run Key Persistence | T1547.001 | Elastic Defend + KQL | [Link](detections/008-registry-run-key-persistence/README.md) |
-
-| 009 | PowerShell Execution — Mimikatz via encoded command | T1059.001 | Sysmon + KQL | [link](detections/009-powershell-execution/README.md) |
-| 010 | Scheduled Task Persistence — OnLogon/OnStartup | T1053.005 | Sysmon + KQL | [link](detections/010-scheduled-task-persistence/README.md) |
+|---|---|---|---|---|
+| 001 | PurpleFox C2 Beacon — Hex `.moe` URI | T1071.001 | Suricata | [Write-up](detections/001-purplefox-c2/README.md) |
+| 002 | Qakbot C2 Check-in — Numeric `.dat` URI | T1071.001 | Suricata | [Write-up](detections/002-qakbot-c2/README.md) |
+| 003 | Emotet C2 POST — Multipart Form Data | T1071.001 | Suricata | [Write-up](detections/003-emotet-c2/README.md) |
+| 004 | IcedID C2 — Suspicious TLD SSL/SNI | T1071.001, T1573.002 | Zeek + KQL | [Write-up](detections/004-icedid-c2/README.md) |
+| 005 | Cobalt Strike HTTP Beacon — Short URI Burst | T1071.001, T1001 | Suricata | [Write-up](detections/005-cobalt-strike-beacon/README.md) |
+| 006 | PowerShell CreateRemoteThread — Process Injection | T1055 | Sysmon + KQL | [Write-up](detections/006-powershell-process-injection/README.md) |
+| 007 | System Information Discovery — `systeminfo.exe` | T1082 | Elastic Defend + KQL | [Write-up](detections/007-system-information-discovery/README.md) |
+| 008 | Registry Run Key Persistence | T1547.001 | Elastic Defend + KQL | [Write-up](detections/008-registry-run-key-persistence/README.md) |
+| 009 | PowerShell Execution — Mimikatz via Encoded Command | T1059.001 | Sysmon + KQL | [Write-up](detections/009-powershell-execution/README.md) |
+| 010 | Scheduled Task Persistence — OnLogon/OnStartup | T1053.005 | Sysmon + KQL | [Write-up](detections/010-scheduled-task-persistence/README.md) |
 
 ## Detection Gaps
 
 | Technique | ATT&CK ID | Gap Reason | Telemetry Status |
-|------------|------------|------------|------------------|
+|---|---|---|---|
 | OS Credential Dumping: LSASS Memory | T1003.001 | Blocked by Windows Credential Guard; no process telemetry generated | ⚠️ No signal |
 
 ## Repository Structure
@@ -92,8 +91,8 @@ detection-lab/
 - Automate ATT&CK Navigator layer generation.
 - Add Atomic Red Team validation procedures.
 
-## SIGMA Rules
+## Sigma Rules
 
 | Rule | Technique | ATT&CK ID | File |
-|------|-----------|-----------|------|
-| PowerShell CreateRemoteThread Process Injection | Process Injection | T1055 | [link](sigma/proc_injection_powershell_createremotethread.yml) |
+|---|---|---|---|
+| PowerShell CreateRemoteThread Process Injection | Process Injection | T1055 | [Rule File](sigma/proc_injection_powershell_createremotethread.yml) |
